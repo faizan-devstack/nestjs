@@ -2,97 +2,286 @@
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+<h1 align="center">NestJS Learning Backend</h1>
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
+<p align="center">
+A comprehensive learning example demonstrating core NestJS concepts with practical implementation and mock data.
 </p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 📋 Project Overview
 
-## Project setup
+This project serves as an educational backend built with NestJS, covering essential framework concepts:
 
-```bash
-$ pnpm install
-```
+### Implemented NestJS Concepts
 
-## Compile and run the project
+- **Decorators** - Class and method decorators (`@Controller`, `@Get`, `@Post`, `@UseGuards`, etc.)
+- **Modules** - Feature modules (`EpisodesModule`, `TopicsModule`, `ConfigModule`) with proper imports and exports
+- **Controllers** - Request handlers with routing and parameter decorators
+- **Providers** - Services using dependency injection pattern
+- **Dependency Injection** - Constructor-based DI for loose coupling
+- **Error Handling** - Custom exceptions and error responses
+- **Pipes** - Input validation and transformation (e.g., `ParseIdPipe`)
+- **Guards** - Access control with `AuthGuard` and `AdminGuard`
+- **Testing** - Unit tests and E2E tests with Jest and Supertest
 
-```bash
-# development
-$ pnpm run start
+---
 
-# watch mode
-$ pnpm run start:dev
+## 🚀 Quick Start
 
-# production mode
-$ pnpm run start:prod
-```
-
-## Run tests
+### Installation
 
 ```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
+pnpm install
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+### Running the Application
 
 ```bash
-$ pnpm install -g @nestjs/mau
-$ mau deploy
+# Development mode with hot reload
+pnpm run start:dev
+
+# Production build
+pnpm run build
+pnpm run start:prod
+
+# Debug mode
+pnpm run start:debug
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+The API will be available at `http://localhost:3000`
 
-## Resources
+---
 
-Check out a few resources that may come in handy when working with NestJS:
+## 🧪 Testing
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```bash
+# Unit tests
+pnpm run test
 
-## Support
+# Unit tests in watch mode
+pnpm run test:watch
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+# Test coverage report
+pnpm run test:cov
 
-## Stay in touch
+# E2E tests
+pnpm run test:e2e
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+---
 
-## License
+## 📚 API Endpoints
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### Root Endpoint
+```
+GET  /                      Get API information
+```
+
+### Episodes Module
+```
+GET    /episodes            Get all episodes (with optional sort parameter)
+GET    /episodes/featured   Get featured episodes only
+GET    /episodes/:id        Get episode by ID
+POST   /episodes            Create new episode (Admin only)
+PATCH  /episodes/:id        Update episode (Admin only)
+DELETE /episodes/:id        Delete episode (Admin only)
+```
+
+### Topics Module
+```
+GET    /topics              Get all topics
+GET    /topics/:id          Get topic by ID
+POST   /topics              Create new topic (Admin only)
+PATCH  /topics/:id          Update topic (Admin only)
+DELETE /topics/:id          Delete topic (Admin only)
+```
+
+---
+
+## 🛡️ Authentication & Authorization
+
+### Admin Guard
+Required header for admin-only endpoints:
+```
+x-admin: true
+```
+
+### Auth Guard
+(Available for future implementation)
+```
+Authorization: Bearer <token>
+```
+
+**Example Request:**
+```bash
+curl -X POST http://localhost:3000/episodes \
+  -H "x-admin: true" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Advanced NestJS",
+    "description": "Learn advanced concepts",
+    "duration": 120,
+    "topicId": "1"
+  }'
+```
+
+---
+
+## 📁 Project Structure
+
+```
+src/
+├── app.controller.ts           # Root controller
+├── app.service.ts              # Root service
+├── app.module.ts               # Root module
+├── main.ts                     # Application entry point
+├── common/
+│   ├── exceptions/
+│   │   ├── not-found.exception.ts
+│   │   └── bad-request.exception.ts
+│   ├── guards/
+│   │   ├── admin.guard.ts      # Admin access control
+│   │   └── auth.guard.ts       # Authentication guard
+│   └── pipes/
+│       └── parse-id.pipe.ts    # ID validation pipe
+├── episodes/
+│   ├── episodes.controller.ts  # Episode endpoints
+│   ├── episodes.service.ts     # Episode business logic
+│   ├── episodes.module.ts      # Episode module
+│   ├── episodes.*.spec.ts      # Unit tests
+│   ├── dto/
+│   │   ├── create-episode.dto.ts
+│   │   └── update-episode.dto.ts
+│   └── entity/
+│       └── episode.entity.ts
+├── topics/
+│   ├── topics.controller.ts    # Topic endpoints
+│   ├── topics.service.ts       # Topic business logic
+│   ├── topics.module.ts        # Topic module
+│   ├── topics.*.spec.ts        # Unit tests
+│   ├── dto/
+│   │   ├── create-topic.dto.ts
+│   │   └── update-topic.dto.ts
+│   └── entity/
+│       └── topic.entity.ts
+└── config/
+    └── config.module.ts        # Configuration module
+```
+
+---
+
+## 🔑 Key Features Explained
+
+### 1. Decorators
+Decorators are used throughout the application to add metadata and functionality:
+- `@Controller('episodes')` - Marks a class as a controller with route prefix
+- `@Get()`, `@Post()` - HTTP method decorators
+- `@Param()`, `@Body()`, `@Query()` - Parameter decorators
+- `@UseGuards()` - Applies guards to routes
+
+### 2. Modules
+Modules organize related components and their dependencies:
+```typescript
+@Module({
+  controllers: [EpisodesController],
+  providers: [EpisodesService],
+})
+export class EpisodesModule {}
+```
+
+### 3. Dependency Injection
+Services are injected via constructor:
+```typescript
+constructor(private readonly episodesService: EpisodesService) {}
+```
+
+### 4. Pipes
+Transform and validate request data:
+```typescript
+@Get(':id')
+findById(@Param('id', ParseIdPipe) id: string) {
+  return this.episodesService.findById(id);
+}
+```
+
+### 5. Guards
+Control access to routes:
+```typescript
+@Post()
+@UseGuards(AdminGuard)
+create(@Body() createEpisodeDto: CreateEpisodeDto) {
+  return this.episodesService.create(createEpisodeDto);
+}
+```
+
+### 6. Error Handling
+Custom exceptions for consistent error responses:
+```typescript
+throw new NotFoundException(`Episode with ID ${id} not found`);
+```
+
+---
+
+## 📦 Mock Data
+
+The application includes pre-seeded mock data:
+
+### Episodes
+- Getting Started with NestJS (Featured)
+- Building RESTful APIs (Featured)
+- Advanced Guard Implementation
+
+### Topics
+- Decorators (Beginner)
+- Dependency Injection (Intermediate)
+- Guards and Pipes (Advanced)
+
+Data is stored in memory and resets on application restart.
+
+---
+
+## 🧑‍💻 Development Tips
+
+### Add New Endpoint
+1. Create a controller method with appropriate decorator
+2. Call the service method
+3. Use guards if access control needed
+4. Add tests
+
+### Create Custom Guard
+```typescript
+@Injectable()
+export class CustomGuard implements CanActivate {
+  canActivate(context: ExecutionContext): boolean {
+    // Your logic here
+    return true;
+  }
+}
+```
+
+### Create Custom Pipe
+```typescript
+@Injectable()
+export class CustomPipe implements PipeTransform {
+  transform(value: any) {
+    // Transform or validate value
+    return value;
+  }
+}
+```
+
+---
+
+## 📖 Resources
+
+- [NestJS Documentation](https://docs.nestjs.com)
+- [NestJS Discord Community](https://discord.gg/G7Qnnhy)
+- [Official NestJS Courses](https://courses.nestjs.com/)
+
+---
+
+## 📄 License
+
+This project is MIT licensed.

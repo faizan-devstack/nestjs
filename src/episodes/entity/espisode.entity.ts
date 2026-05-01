@@ -1,5 +1,9 @@
 export class Episode {
   id: string;
   name: string;
-  featured?: boolean;
+  description: string;
+  duration: number;
+  featured: boolean;
+  topicId: string;
+  createdAt: Date;
 }

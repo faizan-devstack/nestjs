@@ -1,27 +1,44 @@
-import { Body, Controller, Get, Param, Post, Query } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Query, UseGuards } from '@nestjs/common';
+import { EpisodesService } from './episodes.service';
+import { CreateEpisodeDto } from './dto/create-episode.dto';
+import { UpdateEpisodeDto } from './dto/update-episode.dto';
+import { AdminGuard } from '../common/guards/admin.guard';
+import { ParseIdPipe } from '../common/pipes/parse-id.pipe';
 
 @Controller('episodes')
 export class EpisodesController {
-    @Get()
-    findAll(@Query('sort') sort: 'asc' | 'desc' = 'desc'): string {
-        console.log(`Sorting episodes in ${sort} order`);
-        return 'This action returns all episodes';
-    }
+  constructor(private readonly episodesService: EpisodesService) {}
 
-    @Get('featured')
-    findFeatured(): string {
-        return 'This action returns featured episodes';
-    }
+  @Get()
+  findAll(@Query('sort') sort: 'asc' | 'desc' = 'asc') {
+    return this.episodesService.findAll(sort);
+  }
 
-    @Get(':id')
-    findOne(@Param('id') id: string): string {
-        console.log(`Fetching episode with ID: ${id}`);
-        return `This action returns episode #${id}`;
-    }
+  @Get('featured')
+  findFeatured() {
+    return this.episodesService.findFeatured();
+  }
 
-    @Post()
-    create(@Body() input: any): string {
-        console.log('Creating a new episode with data:', input);
-        return 'This action adds a new episode';
-    }
+  @Get(':id')
+  findById(@Param('id', ParseIdPipe) id: string) {
+    return this.episodesService.findById(id);
+  }
+
+  @Post()
+  @UseGuards(AdminGuard)
+  create(@Body() createEpisodeDto: CreateEpisodeDto) {
+    return this.episodesService.create(createEpisodeDto);
+  }
+
+  @Patch(':id')
+  @UseGuards(AdminGuard)
+  update(@Param('id', ParseIdPipe) id: string, @Body() updateEpisodeDto: UpdateEpisodeDto) {
+    return this.episodesService.update(id, updateEpisodeDto);
+  }
+
+  @Delete(':id')
+  @UseGuards(AdminGuard)
+  delete(@Param('id', ParseIdPipe) id: string) {
+    return this.episodesService.delete(id);
+  }
 }
